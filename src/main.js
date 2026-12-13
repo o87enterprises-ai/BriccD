@@ -8,29 +8,19 @@ import { setupControls } from './builder/controls.js';
 import { setupEraser } from './builder/eraser.js';
 import { setupAlignView } from './builder/align.js';
 
-import { initLandingScene } from './landing/scene.js';
 import { assembleAvatar } from './auth/avatar.js';
 import { saveToLocal, loadFromLocal } from './builder/persistence.js';
 
 // UI Elements
-const landingOverlay = document.getElementById('landing-overlay');
-const startBtn = document.getElementById('start-btn');
 const toolbox = document.getElementById('toolbox');
 const profileUI = document.getElementById('profile-ui');
 const movementControls = document.getElementById('movement-controls');
 const unhideUIBtn = document.getElementById('unhide-ui');
 
 let isAppStarted = false;
-let landingScene = initLandingScene();
-
-startBtn.addEventListener('click', () => {
-  startApp();
-});
 
 function startApp() {
   if (isAppStarted) return;
-  landingScene.stop();
-  landingOverlay.classList.add('hidden');
   toolbox.classList.remove('hidden');
   isAppStarted = true;
   init();
@@ -39,12 +29,6 @@ function startApp() {
 // Profile Logic
 document.getElementById('open-profile').addEventListener('click', () => profileUI.classList.remove('hidden'));
 document.getElementById('close-profile').addEventListener('click', () => profileUI.classList.add('hidden'));
-
-window.addEventListener('resize', () => {
-  if (!isAppStarted) {
-    landingScene.resize();
-  }
-});
 
 function init() {
   const scene = new THREE.Scene();
@@ -260,3 +244,6 @@ function init() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 }
+
+// No landing page: open straight into the builder.
+startApp();
